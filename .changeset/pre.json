@@ -1,4 +1,25 @@
 {
   "mode": "pre",
-  "tag": "preview"
+  "tag": "preview",
+  "initialVersions": {
+    "a2ui-demo-web": "0.1.0",
+    "@a2ra/docs": "0.1.0",
+    "@a2ra/cli": "0.1.0-preview.0",
+    "@a2ra/core": "0.1.0-preview.0",
+    "a2ui-dev-survey": "0.1.0"
+  },
+  "changesets": [
+    "add-default-registry",
+    "breadcrumb-empty-href",
+    "checkbox-form-state-descriptions",
+    "registry-schema-export",
+    "registry-strict-by-default",
+    "remove-hoc-wiring",
+    "review-findings-fixes",
+    "safe-rivers-talk",
+    "shadcn-foreground-tokens",
+    "sync-cli-to-v1",
+    "text-area-component",
+    "url-sanitizer-control-chars"
+  ]
 }
