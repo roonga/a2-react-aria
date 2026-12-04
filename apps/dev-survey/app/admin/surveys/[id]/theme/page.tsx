@@ -218,7 +218,7 @@ export default function ThemePage() {
 			)?.name
 		: undefined
 
-	if (loading) return <p className="text-(--color-text-muted) text-sm">Loading…</p>
+	if (loading) return <p className="text-sm text-(--color-text-muted)">Loading…</p>
 
 	const previewVars = Object.fromEntries(
 		Object.entries(deriveTokens(config)).filter(([k]) => k.startsWith("--")),
@@ -226,7 +226,7 @@ export default function ThemePage() {
 
 	return (
 		<div>
-			<div className="mb-1 flex items-center gap-2 text-(--color-text-muted) text-sm">
+			<div className="mb-1 flex items-center gap-2 text-sm text-(--color-text-muted)">
 				<Link href="/admin" className="hover:text-(--color-text)">
 					Surveys
 				</Link>
@@ -239,12 +239,12 @@ export default function ThemePage() {
 			</div>
 
 			<div className="mb-6 flex items-center justify-between">
-				<h1 className="font-bold text-(--color-text) text-2xl">Theme</h1>
+				<h1 className="text-2xl font-bold text-(--color-text)">Theme</h1>
 				<div className="flex items-center gap-2">
 					<button
 						type="button"
 						onClick={reset}
-						className="rounded-md border border-(--color-border) px-3 py-1.5 text-(--color-text) text-sm hover:bg-(--color-background-muted)"
+						className="rounded-md border border-(--color-border) px-3 py-1.5 text-sm text-(--color-text) hover:bg-(--color-background-muted)"
 					>
 						Reset
 					</button>
@@ -252,13 +252,13 @@ export default function ThemePage() {
 						type="button"
 						onClick={save}
 						disabled={saving}
-						className="rounded-md bg-(--color-primary) px-3 py-1.5 font-medium text-(--color-primary-foreground) text-sm disabled:opacity-50"
+						className="rounded-md bg-(--color-primary) px-3 py-1.5 text-sm font-medium text-(--color-primary-foreground) disabled:opacity-50"
 					>
 						{saving ? "Saving…" : "Save Theme"}
 					</button>
 					<Link
 						href={`/admin/surveys/${id}`}
-						className="rounded-md border border-(--color-border) px-3 py-1.5 text-(--color-text) text-sm hover:bg-(--color-background-muted)"
+						className="rounded-md border border-(--color-border) px-3 py-1.5 text-sm text-(--color-text) hover:bg-(--color-background-muted)"
 					>
 						Back to editor
 					</Link>
@@ -266,19 +266,19 @@ export default function ThemePage() {
 			</div>
 
 			{saveSuccess && (
-				<div className="mb-4 rounded-md border border-(--color-border) bg-(--color-background-muted) px-4 py-2 text-(--color-text) text-sm">
+				<div className="mb-4 rounded-md border border-(--color-border) bg-(--color-background-muted) px-4 py-2 text-sm text-(--color-text)">
 					Theme saved.
 				</div>
 			)}
 			{saveError && (
-				<div className="mb-4 rounded-md border border-(--color-danger) bg-(--color-background-muted) px-4 py-2 text-(--color-danger) text-sm">
+				<div className="mb-4 rounded-md border border-(--color-danger) bg-(--color-background-muted) px-4 py-2 text-sm text-(--color-danger)">
 					{saveError}
 				</div>
 			)}
 
 			{/* Presets */}
 			<div className="mb-6">
-				<p className="mb-3 text-(--color-text-muted) text-sm">Presets</p>
+				<p className="mb-3 text-sm text-(--color-text-muted)">Presets</p>
 				<div className="flex flex-wrap gap-2">
 					{PRESETS.map((preset) => (
 						<button
@@ -314,7 +314,7 @@ export default function ThemePage() {
 				<div className="space-y-6 rounded-lg border border-(--color-border) bg-(--color-surface) p-5">
 					{/* Brand color */}
 					<div>
-						<p className="mb-2 block font-medium text-(--color-text) text-sm">Brand color</p>
+						<p className="mb-2 block text-sm font-medium text-(--color-text)">Brand color</p>
 						<div className="flex items-center gap-3">
 							<input
 								type="color"
@@ -333,14 +333,14 @@ export default function ThemePage() {
 									setConfig((c) => ({ ...c, accent: e.target.value }))
 									setSaveSuccess(false)
 								}}
-								className="w-28 rounded-md border border-(--color-border) bg-(--color-background) px-3 py-1.5 font-mono text-(--color-text) text-sm focus:outline-none focus:ring-(--color-primary) focus:ring-2"
+								className="w-28 rounded-md border border-(--color-border) bg-(--color-background) px-3 py-1.5 font-mono text-sm text-(--color-text) focus:ring-2 focus:ring-(--color-primary) focus:outline-none"
 							/>
 						</div>
 					</div>
 
 					{/* Appearance toggle */}
 					<div>
-						<p className="mb-2 block font-medium text-(--color-text) text-sm">Appearance</p>
+						<p className="mb-2 block text-sm font-medium text-(--color-text)">Appearance</p>
 						<button
 							type="button"
 							role="switch"
@@ -368,7 +368,7 @@ export default function ThemePage() {
 
 					{/* Background color */}
 					<div>
-						<p className="mb-2 block font-medium text-(--color-text) text-sm">Background color</p>
+						<p className="mb-2 block text-sm font-medium text-(--color-text)">Background color</p>
 						<div className="flex items-center gap-3">
 							<input
 								type="color"
@@ -394,7 +394,7 @@ export default function ThemePage() {
 									setConfig((c) => ({ ...c, background: e.target.value }))
 									setSaveSuccess(false)
 								}}
-								className="w-28 rounded-md border border-(--color-border) bg-(--color-background) px-3 py-1.5 font-mono text-(--color-text) text-sm focus:outline-none focus:ring-(--color-primary) focus:ring-2"
+								className="w-28 rounded-md border border-(--color-border) bg-(--color-background) px-3 py-1.5 font-mono text-sm text-(--color-text) focus:ring-2 focus:ring-(--color-primary) focus:outline-none"
 							/>
 							{config.background && (
 								<button
@@ -404,20 +404,20 @@ export default function ThemePage() {
 										setConfig((c) => ({ ...c, background: "" }))
 										setSaveSuccess(false)
 									}}
-									className="text-(--color-text-muted) text-xs hover:text-(--color-text)"
+									className="text-xs text-(--color-text-muted) hover:text-(--color-text)"
 								>
 									Reset
 								</button>
 							)}
 						</div>
-						<p className="mt-1.5 text-(--color-text-muted) text-xs">
+						<p className="mt-1.5 text-xs text-(--color-text-muted)">
 							Leave blank to use the default for your chosen appearance mode.
 						</p>
 					</div>
 
 					{/* Font */}
 					<div>
-						<label htmlFor="theme-font" className="mb-2 block font-medium text-(--color-text) text-sm">
+						<label htmlFor="theme-font" className="mb-2 block text-sm font-medium text-(--color-text)">
 							Font
 						</label>
 						<select
@@ -428,7 +428,7 @@ export default function ThemePage() {
 								setSaveSuccess(false)
 							}}
 							style={{ fontFamily: FONT_FAMILIES[config.font] }}
-							className="w-full rounded-md border border-(--color-border) bg-(--color-background) px-3 py-2 text-(--color-text) text-sm focus:outline-none focus:ring-(--color-primary) focus:ring-2"
+							className="w-full rounded-md border border-(--color-border) bg-(--color-background) px-3 py-2 text-sm text-(--color-text) focus:ring-2 focus:ring-(--color-primary) focus:outline-none"
 						>
 							{FONT_GROUPS.map(({ group, fonts }) => (
 								<optgroup key={group} label={group}>
@@ -441,12 +441,12 @@ export default function ThemePage() {
 							))}
 						</select>
 						{config.font === "system" ? (
-							<p className="mt-1.5 rounded-md border border-(--color-border) bg-(--color-background-muted) px-3 py-2 text-(--color-text-muted) text-xs leading-relaxed">
+							<p className="mt-1.5 rounded-md border border-(--color-border) bg-(--color-background-muted) px-3 py-2 text-xs leading-relaxed text-(--color-text-muted)">
 								Uses the OS native font: SF Pro on Apple, Roboto on Android, Segoe UI on Windows. The preview reflects
 								your browser — respondents will see their platform default.
 							</p>
 						) : (
-							<p className="mt-1.5 text-(--color-text-muted) text-xs leading-relaxed">
+							<p className="mt-1.5 text-xs leading-relaxed text-(--color-text-muted)">
 								{FONT_DESCRIPTIONS[config.font]}
 							</p>
 						)}
@@ -454,7 +454,7 @@ export default function ThemePage() {
 
 					{/* Corners */}
 					<div>
-						<p className="mb-2 block font-medium text-(--color-text) text-sm">Corners</p>
+						<p className="mb-2 block text-sm font-medium text-(--color-text)">Corners</p>
 						<div className="flex flex-col divide-y divide-(--color-border) overflow-hidden rounded-md border border-(--color-border)">
 							{(Object.entries(RADIUS_LABELS) as [Radius, string][]).map(([key, label]) => {
 								const svgRadius: Record<Radius, string> = {
@@ -523,8 +523,8 @@ export default function ThemePage() {
 					style={{ ...previewVars, fontFamily: "var(--font-family, inherit)" }}
 					className="overflow-hidden rounded-lg border border-(--color-border) bg-(--color-background)"
 				>
-					<div className="border-(--color-border) border-b px-4 py-2">
-						<span className="text-(--color-text-muted) text-xs">Preview</span>
+					<div className="border-b border-(--color-border) px-4 py-2">
+						<span className="text-xs text-(--color-text-muted)">Preview</span>
 					</div>
 					<div className="flex flex-col gap-4 p-4">
 						{/* Progress bar */}
@@ -535,7 +535,7 @@ export default function ThemePage() {
 									style={{ width: `${((previewStep + 1) / PREVIEW_STEPS) * 100}%` }}
 								/>
 							</div>
-							<span className="shrink-0 text-(--color-text-muted) text-xs">
+							<span className="shrink-0 text-xs text-(--color-text-muted)">
 								{previewStep + 1} / {PREVIEW_STEPS}
 							</span>
 						</div>
@@ -547,7 +547,7 @@ export default function ThemePage() {
 								className="border border-(--color-border) bg-(--color-surface) p-4"
 							>
 								<p className="mb-1 font-semibold text-(--color-text)">What is your primary role?</p>
-								<p className="mb-4 text-(--color-text-muted) text-sm">Select the option that best describes you.</p>
+								<p className="mb-4 text-sm text-(--color-text-muted)">Select the option that best describes you.</p>
 								<div className="flex flex-col gap-2">
 									{["Frontend developer", "Backend developer", "Full-stack developer"].map((opt, i) => (
 										<div
@@ -580,13 +580,13 @@ export default function ThemePage() {
 								className="border border-(--color-border) bg-(--color-surface) p-4"
 							>
 								<p className="mb-1 font-semibold text-(--color-text)">How would you describe your experience?</p>
-								<p className="mb-4 text-(--color-text-muted) text-sm">Tell us in your own words.</p>
+								<p className="mb-4 text-sm text-(--color-text-muted)">Tell us in your own words.</p>
 								<textarea
 									readOnly
 									placeholder="Your answer…"
 									rows={4}
 									style={{ borderRadius: "var(--radius)" }}
-									className="w-full resize-none border border-(--color-border) bg-(--color-background) px-3 py-2 text-(--color-text) text-sm placeholder:text-(--color-text-muted) focus:outline-none"
+									className="w-full resize-none border border-(--color-border) bg-(--color-background) px-3 py-2 text-sm text-(--color-text) placeholder:text-(--color-text-muted) focus:outline-none"
 								/>
 							</div>
 						)}
@@ -598,7 +598,7 @@ export default function ThemePage() {
 								className="border border-(--color-border) bg-(--color-surface) p-4"
 							>
 								<p className="mb-1 font-semibold text-(--color-text)">Which tools do you use regularly?</p>
-								<p className="mb-4 text-(--color-text-muted) text-sm">Select all that apply.</p>
+								<p className="mb-4 text-sm text-(--color-text-muted)">Select all that apply.</p>
 								<div className="flex flex-col gap-2">
 									{["TypeScript", "React", "Node.js", "Docker"].map((opt, i) => {
 										const checked = i < 2
@@ -646,7 +646,7 @@ export default function ThemePage() {
 								onClick={() => setPreviewStep((s) => Math.max(s - 1, 0))}
 								disabled={previewStep === 0}
 								style={{ borderRadius: "var(--radius)" }}
-								className="border border-(--color-border) px-4 py-2 text-(--color-text) text-sm disabled:opacity-40"
+								className="border border-(--color-border) px-4 py-2 text-sm text-(--color-text) disabled:opacity-40"
 							>
 								← Back
 							</button>
@@ -655,7 +655,7 @@ export default function ThemePage() {
 								onClick={() => setPreviewStep((s) => Math.min(s + 1, PREVIEW_STEPS - 1))}
 								disabled={previewStep === PREVIEW_STEPS - 1}
 								style={{ borderRadius: "var(--radius)" }}
-								className="flex-1 bg-(--color-primary) px-4 py-2 font-medium text-(--color-primary-foreground) text-sm disabled:opacity-40"
+								className="flex-1 bg-(--color-primary) px-4 py-2 text-sm font-medium text-(--color-primary-foreground) disabled:opacity-40"
 							>
 								{previewStep === PREVIEW_STEPS - 1 ? "Submit" : "Next →"}
 							</button>

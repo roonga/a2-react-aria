@@ -13,10 +13,10 @@ interface SurveyQuestionProps {
 export function SurveyQuestion({ description, hint, error, children }: SurveyQuestionProps) {
 	return (
 		<div className="space-y-1.5">
-			{description && <p className="text-(--color-text-muted) text-sm">{description}</p>}
+			{description && <p className="text-sm text-(--color-text-muted)">{description}</p>}
 			{children}
-			{hint && <p className="text-(--color-text-muted) text-xs italic">{hint}</p>}
-			{error && <p className="text-(--color-danger) text-xs">{error}</p>}
+			{hint && <p className="text-xs text-(--color-text-muted) italic">{hint}</p>}
+			{error && <p className="text-xs text-(--color-danger)">{error}</p>}
 		</div>
 	)
 }

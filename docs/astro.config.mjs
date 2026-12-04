@@ -35,8 +35,8 @@ export default defineConfig({
 				baseUrl: "https://github.com/roonga/a2-react-aria/edit/main/docs/",
 			},
 			sidebar: [
-				{ label: "Guides", autogenerate: { directory: "guides" } },
-				{ label: "Components", autogenerate: { directory: "components" } },
+				{ label: "Guides", items: [{ autogenerate: { directory: "guides" } }] },
+				{ label: "Components", items: [{ autogenerate: { directory: "components" } }] },
 				{
 					label: "Component Explorer ↗",
 					link: "https://roonga.github.io/a2-react-aria/storybook/",

@@ -160,7 +160,6 @@ pnpm test             # Vitest + Playwright docs link check
 pnpm lint             # Biome check
 pnpm lint --fix       # Biome auto-fix
 pnpm format           # Biome format
-pnpm typedoc          # Generate API reference docs
 ```
 
 MCP servers are pre-configured in `.mcp.json` and activate automatically.

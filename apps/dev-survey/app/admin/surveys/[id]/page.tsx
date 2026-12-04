@@ -107,12 +107,12 @@ export default function SurveyDetailPage() {
 		}
 	}
 
-	if (loading) return <p className="text-(--color-text-muted) text-sm">Loading…</p>
-	if (!survey) return <p className="text-(--color-danger) text-sm">Survey not found.</p>
+	if (loading) return <p className="text-sm text-(--color-text-muted)">Loading…</p>
+	if (!survey) return <p className="text-sm text-(--color-danger)">Survey not found.</p>
 
 	return (
 		<div>
-			<div className="mb-1 flex items-center gap-2 text-(--color-text-muted) text-sm">
+			<div className="mb-1 flex items-center gap-2 text-sm text-(--color-text-muted)">
 				<Link href="/admin" className="hover:text-(--color-text)">
 					Surveys
 				</Link>
@@ -130,37 +130,37 @@ export default function SurveyDetailPage() {
 								onChange={(e) => setTitleDraft(e.target.value)}
 								onKeyDown={(e) => e.key === "Enter" && saveTitle()}
 								onBlur={saveTitle}
-								className="rounded-md border border-(--color-primary) bg-(--color-background) px-3 py-1.5 font-bold text-(--color-text) text-2xl focus:outline-none"
+								className="rounded-md border border-(--color-primary) bg-(--color-background) px-3 py-1.5 text-2xl font-bold text-(--color-text) focus:outline-none"
 							/>
 						</div>
 					) : (
 						<button
 							type="button"
 							onClick={() => setEditingTitle(true)}
-							className="font-bold text-(--color-text) text-2xl hover:text-(--color-primary)"
+							className="text-2xl font-bold text-(--color-text) hover:text-(--color-primary)"
 						>
 							{survey.title}
 						</button>
 					)}
-					<p className="mt-1 text-(--color-text-muted) text-sm">{survey.description || "No description"}</p>
+					<p className="mt-1 text-sm text-(--color-text-muted)">{survey.description || "No description"}</p>
 				</div>
 				<div className="flex shrink-0 items-center gap-2">
 					<Link
 						href={`/admin/surveys/${id}/theme`}
-						className="rounded-md border border-(--color-border) px-3 py-1.5 text-(--color-text) text-sm hover:bg-(--color-background-muted)"
+						className="rounded-md border border-(--color-border) px-3 py-1.5 text-sm text-(--color-text) hover:bg-(--color-background-muted)"
 					>
 						Theme
 					</Link>
 					<Link
 						href={`/admin/surveys/${id}/preview`}
-						className="rounded-md border border-(--color-border) px-3 py-1.5 text-(--color-text) text-sm hover:bg-(--color-background-muted)"
+						className="rounded-md border border-(--color-border) px-3 py-1.5 text-sm text-(--color-text) hover:bg-(--color-background-muted)"
 					>
 						Preview
 					</Link>
 					<button
 						type="button"
 						onClick={handlePublish}
-						className={`rounded-md px-3 py-1.5 font-medium text-sm ${
+						className={`rounded-md px-3 py-1.5 text-sm font-medium ${
 							survey.status === "published"
 								? "border border-(--color-border) text-(--color-text) hover:bg-(--color-background-muted)"
 								: "bg-(--color-primary) text-(--color-primary-foreground) hover:bg-(--color-primary-hover)"
@@ -169,7 +169,7 @@ export default function SurveyDetailPage() {
 						{survey.status === "published" ? "Unpublish" : "Publish"}
 					</button>
 					<span
-						className={`rounded-full px-2 py-0.5 font-medium text-xs ${
+						className={`rounded-full px-2 py-0.5 text-xs font-medium ${
 							survey.status === "published"
 								? "bg-(--color-primary) text-(--color-primary-foreground)"
 								: "bg-(--color-background-muted) text-(--color-text-muted)"
@@ -181,17 +181,17 @@ export default function SurveyDetailPage() {
 			</div>
 
 			{error && (
-				<div className="mb-4 rounded-md border border-(--color-danger) bg-(--color-background-muted) p-3 text-(--color-danger) text-sm">
+				<div className="mb-4 rounded-md border border-(--color-danger) bg-(--color-background-muted) p-3 text-sm text-(--color-danger)">
 					{error}
 				</div>
 			)}
 
 			<div className="mb-4 flex items-center justify-between">
-				<h2 className="font-semibold text-(--color-text) text-lg">Steps</h2>
+				<h2 className="text-lg font-semibold text-(--color-text)">Steps</h2>
 				<button
 					type="button"
 					onClick={() => setAddingStep(true)}
-					className="rounded-md border border-(--color-border) px-3 py-1.5 text-(--color-text) text-sm hover:bg-(--color-background-muted)"
+					className="rounded-md border border-(--color-border) px-3 py-1.5 text-sm text-(--color-text) hover:bg-(--color-background-muted)"
 				>
 					Add Step
 				</button>
@@ -207,26 +207,26 @@ export default function SurveyDetailPage() {
 						placeholder='Slug (e.g. "about")'
 						value={newSlug}
 						onChange={(e) => setNewSlug(e.target.value)}
-						className="rounded-md border border-(--color-border) bg-(--color-background) px-3 py-2 text-(--color-text) text-sm focus:outline-none focus:ring-(--color-primary) focus:ring-2"
+						className="rounded-md border border-(--color-border) bg-(--color-background) px-3 py-2 text-sm text-(--color-text) focus:ring-2 focus:ring-(--color-primary) focus:outline-none"
 					/>
 					<input
 						type="text"
 						placeholder="Step title"
 						value={newStepTitle}
 						onChange={(e) => setNewStepTitle(e.target.value)}
-						className="rounded-md border border-(--color-border) bg-(--color-background) px-3 py-2 text-(--color-text) text-sm focus:outline-none focus:ring-(--color-primary) focus:ring-2"
+						className="rounded-md border border-(--color-border) bg-(--color-background) px-3 py-2 text-sm text-(--color-text) focus:ring-2 focus:ring-(--color-primary) focus:outline-none"
 					/>
 					<div className="col-span-2 flex gap-2">
 						<button
 							type="submit"
-							className="rounded-md bg-(--color-primary) px-4 py-2 font-medium text-(--color-primary-foreground) text-sm hover:bg-(--color-primary-hover)"
+							className="rounded-md bg-(--color-primary) px-4 py-2 text-sm font-medium text-(--color-primary-foreground) hover:bg-(--color-primary-hover)"
 						>
 							Add
 						</button>
 						<button
 							type="button"
 							onClick={() => setAddingStep(false)}
-							className="rounded-md border border-(--color-border) px-4 py-2 text-(--color-text) text-sm hover:bg-(--color-background-muted)"
+							className="rounded-md border border-(--color-border) px-4 py-2 text-sm text-(--color-text) hover:bg-(--color-background-muted)"
 						>
 							Cancel
 						</button>
@@ -235,7 +235,7 @@ export default function SurveyDetailPage() {
 			)}
 
 			{survey.steps.length === 0 ? (
-				<p className="text-(--color-text-muted) text-sm">No steps yet. Add one above.</p>
+				<p className="text-sm text-(--color-text-muted)">No steps yet. Add one above.</p>
 			) : (
 				<ul className="space-y-2">
 					{survey.steps.map((step: Step, index: number) => (
@@ -247,31 +247,31 @@ export default function SurveyDetailPage() {
 							onDrop={handleDrop}
 							className="flex cursor-grab items-center gap-3 rounded-lg border border-(--color-border) bg-(--color-surface) p-3 active:cursor-grabbing"
 						>
-							<span className="select-none text-(--color-text-muted)">⠿</span>
-							<span className="w-5 shrink-0 text-center text-(--color-text-muted) text-sm">{index + 1}</span>
+							<span className="text-(--color-text-muted) select-none">⠿</span>
+							<span className="w-5 shrink-0 text-center text-sm text-(--color-text-muted)">{index + 1}</span>
 							<div className="min-w-0 flex-1">
-								<span className="font-medium text-(--color-text) text-sm">{step.title}</span>
-								<span className="ml-2 text-(--color-text-muted) text-xs">/{step.slug}</span>
+								<span className="text-sm font-medium text-(--color-text)">{step.title}</span>
+								<span className="ml-2 text-xs text-(--color-text-muted)">/{step.slug}</span>
 								{step.skip_if && (
-									<span className="ml-2 rounded-full bg-(--color-background-muted) px-2 py-0.5 text-(--color-text-muted) text-xs">
+									<span className="ml-2 rounded-full bg-(--color-background-muted) px-2 py-0.5 text-xs text-(--color-text-muted)">
 										conditional
 									</span>
 								)}
 							</div>
-							<span className="shrink-0 text-(--color-text-muted) text-xs">
+							<span className="shrink-0 text-xs text-(--color-text-muted)">
 								{(step.nodes as unknown[]).length} node(s)
 							</span>
 							<div className="flex shrink-0 items-center gap-1">
 								<Link
 									href={`/admin/surveys/${id}/steps/${step.id}`}
-									className="rounded-md border border-(--color-border) px-3 py-1 text-(--color-text) text-sm hover:bg-(--color-background-muted)"
+									className="rounded-md border border-(--color-border) px-3 py-1 text-sm text-(--color-text) hover:bg-(--color-background-muted)"
 								>
 									Edit
 								</Link>
 								<button
 									type="button"
 									onClick={() => handleDeleteStep(step.id, step.title)}
-									className="rounded-md border border-(--color-danger) px-3 py-1 text-(--color-danger) text-sm hover:bg-(--color-background-muted)"
+									className="rounded-md border border-(--color-danger) px-3 py-1 text-sm text-(--color-danger) hover:bg-(--color-background-muted)"
 								>
 									Delete
 								</button>

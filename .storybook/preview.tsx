@@ -1,5 +1,6 @@
 import type { Decorator, Preview } from "@storybook/react"
 import "./tailwind.css"
+
 // addon-a11y runs axe after every story via afterEach — imported automatically by the addon
 // but parameters.a11y must be set here to control test behaviour.
 

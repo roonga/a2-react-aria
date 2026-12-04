@@ -65,8 +65,8 @@ export default function PreviewPage() {
 			.finally(() => setLoading(false))
 	}, [id])
 
-	if (loading) return <p className="text-(--color-text-muted) text-sm">Loading…</p>
-	if (error) return <p className="text-(--color-danger) text-sm">{error}</p>
+	if (loading) return <p className="text-sm text-(--color-text-muted)">Loading…</p>
+	if (error) return <p className="text-sm text-(--color-danger)">{error}</p>
 	if (!survey) return null
 
 	const visibleSteps = survey.steps.filter((s) => !evaluateSkip(s as PreviewStep, answers))
@@ -96,7 +96,7 @@ export default function PreviewPage() {
 	return (
 		<div>
 			<div className="mb-6 flex items-center justify-between">
-				<div className="flex items-center gap-2 text-(--color-text-muted) text-sm">
+				<div className="flex items-center gap-2 text-sm text-(--color-text-muted)">
 					<Link href="/admin" className="hover:text-(--color-text)">
 						Surveys
 					</Link>
@@ -115,13 +115,13 @@ export default function PreviewPage() {
 							setAnswers({})
 							setStepValues({})
 						}}
-						className="rounded-md border border-(--color-border) px-3 py-1.5 text-(--color-text) text-sm hover:bg-(--color-background-muted)"
+						className="rounded-md border border-(--color-border) px-3 py-1.5 text-sm text-(--color-text) hover:bg-(--color-background-muted)"
 					>
 						Restart
 					</button>
 					<Link
 						href={`/admin/surveys/${id}`}
-						className="rounded-md border border-(--color-border) px-3 py-1.5 text-(--color-text) text-sm hover:bg-(--color-background-muted)"
+						className="rounded-md border border-(--color-border) px-3 py-1.5 text-sm text-(--color-text) hover:bg-(--color-background-muted)"
 					>
 						Back to editor
 					</Link>
@@ -157,7 +157,7 @@ export default function PreviewPage() {
 							<A2UIBlock nodes={titledNodes as never} />
 						</FormStateContext.Provider>
 					) : (
-						<p className="text-(--color-text-muted) text-sm">No steps to preview.</p>
+						<p className="text-sm text-(--color-text-muted)">No steps to preview.</p>
 					)}
 				</div>
 
@@ -167,7 +167,7 @@ export default function PreviewPage() {
 							<button
 								type="button"
 								onClick={() => handleAction("__back__")}
-								className="rounded-md border border-(--color-border) px-4 py-2 text-(--color-text) text-sm hover:bg-(--color-background-muted)"
+								className="rounded-md border border-(--color-border) px-4 py-2 text-sm text-(--color-text) hover:bg-(--color-background-muted)"
 							>
 								Back
 							</button>
@@ -175,7 +175,7 @@ export default function PreviewPage() {
 						<button
 							type="button"
 							onClick={() => handleAction("__next__")}
-							className="rounded-md bg-(--color-primary) px-4 py-2 text-(--color-primary-foreground) text-sm hover:opacity-90"
+							className="rounded-md bg-(--color-primary) px-4 py-2 text-sm text-(--color-primary-foreground) hover:opacity-90"
 						>
 							{isWelcome ? "Start Survey" : "Next"}
 						</button>
@@ -183,8 +183,8 @@ export default function PreviewPage() {
 				)}
 
 				<div className="mt-4 rounded-lg border border-(--color-border) bg-(--color-background-muted) p-3">
-					<p className="mb-1 font-medium text-(--color-text-muted) text-xs">Current answers (debug)</p>
-					<pre className="text-(--color-text) text-xs">{JSON.stringify({ ...answers, ...stepValues }, null, 2)}</pre>
+					<p className="mb-1 text-xs font-medium text-(--color-text-muted)">Current answers (debug)</p>
+					<pre className="text-xs text-(--color-text)">{JSON.stringify({ ...answers, ...stepValues }, null, 2)}</pre>
 				</div>
 			</div>
 		</div>

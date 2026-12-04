@@ -9,7 +9,7 @@
 	"license": "MIT",
 	"packageManager": "pnpm@11.6.0+sha512.9a36518224080c6fe5165afdcfe79bfa118c29be703f3f462b1e32efe1e98e47e8750b148e08286250aad4113cc7993ca413c4e2cd447752708c2ee5751bc95f",
 	"engines": {
-		"node": ">=22.13",
+		"node": ">=22.23.4",
 		"pnpm": ">=10"
 	},
 	"scripts": {
@@ -28,7 +28,6 @@
 		"format": "biome format . --write",
 		"lint:md": "markdownlint-cli2 \"**/*.md\" \"!**/node_modules/**\" \"!**/agent/.venv/**\" \"!**/CHANGELOG.md\"",
 		"format:md": "markdownlint-cli2 --fix \"**/*.md\" \"!**/node_modules/**\" \"!**/agent/.venv/**\" \"!**/CHANGELOG.md\"",
-		"typedoc": "typedoc",
 		"changeset": "changeset",
 		"version-packages": "changeset version",
 		"release": "pnpm build && changeset publish"
@@ -36,24 +35,23 @@
 	"devDependencies": {
 		"@a2ra/cli": "workspace:*",
 		"@a2ra/core": "workspace:*",
-		"@biomejs/biome": "2.4.16",
-		"@changesets/cli": "^2.31.0",
-		"@playwright/test": "^1.60.0",
-		"@storybook/addon-a11y": "^10.4.4",
-		"@storybook/addon-docs": "^10.4.4",
-		"@storybook/addon-mcp": "^0.6.0",
-		"@storybook/addon-themes": "^10.4.4",
-		"@storybook/react-vite": "^10.4.4",
-		"@tailwindcss/vite": "^4.3.0",
-		"@types/react": "^19.0.0",
-		"@types/react-dom": "^19.0.0",
-		"markdownlint-cli2": "^0.17.2",
-		"react": "^19.0.0",
-		"react-dom": "^19.0.0",
-		"storybook": "^10.4.4",
-		"tailwindcss": "^4.3.0",
+		"@biomejs/biome": "2.6.10",
+		"@changesets/cli": "^3.1.0",
+		"@playwright/test": "^1.65.2",
+		"@storybook/addon-a11y": "^11.0.2",
+		"@storybook/addon-docs": "^11.0.2",
+		"@storybook/addon-mcp": "^11.0.2",
+		"@storybook/addon-themes": "^11.0.2",
+		"@storybook/react-vite": "^11.0.2",
+		"@tailwindcss/vite": "^4.3.5",
+		"@types/react": "^19.3.3",
+		"@types/react-dom": "^19.3.0",
+		"markdownlint-cli2": "^0.24.2",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"storybook": "^11.0.2",
+		"tailwindcss": "^4.3.5",
 		"turbo": "latest",
-		"typedoc": "^0.28.19",
-		"typescript": "6.0.3"
+		"typescript": "7.0.2"
 	}
 }
