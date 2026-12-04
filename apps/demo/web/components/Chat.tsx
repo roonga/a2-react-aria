@@ -23,7 +23,7 @@ const A2UIBlock = dynamic(
 )
 
 function bubbleClass(role: string, content: string): string {
-	if (role === "user") return "bg-(--color-primary) text-white"
+	if (role === "user") return "bg-(--color-primary) text-(--color-primary-foreground)"
 	if (content.startsWith("Error:"))
 		return "border border-(--color-danger) bg-(--color-background-muted) text-(--color-danger) shadow-sm"
 	return "bg-(--color-surface) text-(--color-text) shadow-md"
@@ -112,7 +112,7 @@ export default function Chat() {
 						type="button"
 						onClick={() => void sendMessage()}
 						disabled={isLoading || !input.trim()}
-						className="rounded-lg bg-(--color-primary) px-6 py-3 font-medium text-white transition-colors hover:bg-(--color-primary-hover) focus:ring-2 focus:ring-(--color-primary) focus:outline-none disabled:cursor-not-allowed disabled:bg-(--color-background-muted) disabled:text-(--color-text-muted)"
+						className="rounded-lg bg-(--color-primary) px-6 py-3 font-medium text-(--color-primary-foreground) transition-colors hover:bg-(--color-primary-hover) focus:ring-2 focus:ring-(--color-primary) focus:outline-none disabled:cursor-not-allowed disabled:bg-(--color-background-muted) disabled:text-(--color-text-muted)"
 					>
 						{isLoading ? "Sending…" : "Send"}
 					</button>
