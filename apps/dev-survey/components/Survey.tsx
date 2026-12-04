@@ -136,7 +136,7 @@ export default function Survey() {
 	if (isLoading) {
 		return (
 			<div className="flex items-center justify-center py-16">
-				<p className="text-(--color-text-muted) text-sm">Loading survey…</p>
+				<p className="text-sm text-(--color-text-muted)">Loading survey…</p>
 			</div>
 		)
 	}
@@ -144,7 +144,7 @@ export default function Survey() {
 	if (error) {
 		return (
 			<div className="flex items-center justify-center py-16">
-				<p className="text-(--color-danger) text-sm">Could not load survey: {error}</p>
+				<p className="text-sm text-(--color-danger)">Could not load survey: {error}</p>
 			</div>
 		)
 	}
@@ -205,7 +205,7 @@ export default function Survey() {
 							style={{ width: `${progress}%` }}
 						/>
 					</div>
-					<span className="shrink-0 text-(--color-text-muted) text-sm">
+					<span className="shrink-0 text-sm text-(--color-text-muted)">
 						{stepIndex} / {totalSteps - 2}
 					</span>
 				</div>
@@ -221,7 +221,7 @@ export default function Survey() {
 						<button
 							type="button"
 							onClick={() => handleAction("__back__")}
-							className="rounded-md border border-(--color-border) px-4 py-2 text-(--color-text) text-sm hover:bg-(--color-background-muted)"
+							className="rounded-md border border-(--color-border) px-4 py-2 text-sm text-(--color-text) hover:bg-(--color-background-muted)"
 						>
 							Back
 						</button>
@@ -229,7 +229,7 @@ export default function Survey() {
 					<button
 						type="button"
 						onClick={() => handleAction("__next__")}
-						className="rounded-md bg-(--color-primary) px-4 py-2 text-(--color-primary-foreground) text-sm hover:opacity-90"
+						className="rounded-md bg-(--color-primary) px-4 py-2 text-sm text-(--color-primary-foreground) hover:opacity-90"
 					>
 						{isWelcome ? "Start Survey" : "Next"}
 					</button>

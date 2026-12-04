@@ -59,22 +59,23 @@ describe("registry items are self-contained", () => {
 		for (const item of items) expect(item.files.length).toBeGreaterThan(0)
 	})
 
-	it.each(
-		items.map((item) => [item.name, item] as const),
-	)("%s ships every file its own source imports", (_name, item) => {
-		const shipped = new Set(item.files.map((file) => file.path))
-		const dangling: string[] = []
-		for (const file of item.files) {
-			for (const spec of relativeImports(file.content)) {
-				const candidates = candidatePaths(file.path, spec)
-				if (candidates === null) continue
-				if (!candidates.some((candidate) => shipped.has(candidate))) {
-					dangling.push(`${file.path} imports ${spec}`)
+	it.each(items.map((item) => [item.name, item] as const))(
+		"%s ships every file its own source imports",
+		(_name, item) => {
+			const shipped = new Set(item.files.map((file) => file.path))
+			const dangling: string[] = []
+			for (const file of item.files) {
+				for (const spec of relativeImports(file.content)) {
+					const candidates = candidatePaths(file.path, spec)
+					if (candidates === null) continue
+					if (!candidates.some((candidate) => shipped.has(candidate))) {
+						dangling.push(`${file.path} imports ${spec}`)
+					}
 				}
 			}
-		}
-		expect(dangling, `${item.name} would copy source it cannot compile`).toEqual([])
-	})
+			expect(dangling, `${item.name} would copy source it cannot compile`).toEqual([])
+		},
+	)
 
 	it("ships the shared group schema fields with both groups that import them", () => {
 		// The named instance, so the general property above cannot go quietly vacuous if the

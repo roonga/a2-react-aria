@@ -12,11 +12,11 @@ export function ThinkingBlock({ text }: ThinkingBlockProps) {
 			onToggle={(e) => setOpen(e.currentTarget.open)}
 			className="mb-2 rounded-md border border-(--color-border) bg-(--color-background-muted) text-xs"
 		>
-			<summary className="flex cursor-pointer select-none list-none items-center gap-1.5 px-3 py-1.5 font-medium text-(--color-text-muted)">
+			<summary className="flex cursor-pointer list-none items-center gap-1.5 px-3 py-1.5 font-medium text-(--color-text-muted) select-none">
 				<span>{open ? "▾" : "▸"}</span>
 				<span>Thinking</span>
 			</summary>
-			<p className="whitespace-pre-wrap px-3 pt-1 pb-2 text-(--color-text) italic leading-relaxed">{text.trim()}</p>
+			<p className="px-3 pt-1 pb-2 leading-relaxed whitespace-pre-wrap text-(--color-text) italic">{text.trim()}</p>
 		</details>
 	)
 }

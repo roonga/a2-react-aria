@@ -57,18 +57,18 @@ export default function AdminPage() {
 	return (
 		<div>
 			<div className="mb-6 flex items-center justify-between">
-				<h1 className="font-bold text-(--color-text) text-2xl">Surveys</h1>
+				<h1 className="text-2xl font-bold text-(--color-text)">Surveys</h1>
 				<button
 					type="button"
 					onClick={() => setCreating(true)}
-					className="rounded-md bg-(--color-primary) px-4 py-2 font-medium text-(--color-primary-foreground) text-sm hover:bg-(--color-primary-hover)"
+					className="rounded-md bg-(--color-primary) px-4 py-2 text-sm font-medium text-(--color-primary-foreground) hover:bg-(--color-primary-hover)"
 				>
 					New Survey
 				</button>
 			</div>
 
 			{error && (
-				<div className="mb-4 rounded-md border border-(--color-danger) bg-(--color-background-muted) p-3 text-(--color-danger) text-sm">
+				<div className="mb-4 rounded-md border border-(--color-danger) bg-(--color-background-muted) p-3 text-sm text-(--color-danger)">
 					{error}
 				</div>
 			)}
@@ -83,18 +83,18 @@ export default function AdminPage() {
 						placeholder="Survey title"
 						value={newTitle}
 						onChange={(e) => setNewTitle(e.target.value)}
-						className="flex-1 rounded-md border border-(--color-border) bg-(--color-background) px-3 py-2 text-(--color-text) text-sm focus:outline-none focus:ring-(--color-primary) focus:ring-2"
+						className="flex-1 rounded-md border border-(--color-border) bg-(--color-background) px-3 py-2 text-sm text-(--color-text) focus:ring-2 focus:ring-(--color-primary) focus:outline-none"
 					/>
 					<button
 						type="submit"
-						className="rounded-md bg-(--color-primary) px-4 py-2 font-medium text-(--color-primary-foreground) text-sm hover:bg-(--color-primary-hover)"
+						className="rounded-md bg-(--color-primary) px-4 py-2 text-sm font-medium text-(--color-primary-foreground) hover:bg-(--color-primary-hover)"
 					>
 						Create
 					</button>
 					<button
 						type="button"
 						onClick={() => setCreating(false)}
-						className="rounded-md border border-(--color-border) px-4 py-2 text-(--color-text) text-sm hover:bg-(--color-background-muted)"
+						className="rounded-md border border-(--color-border) px-4 py-2 text-sm text-(--color-text) hover:bg-(--color-background-muted)"
 					>
 						Cancel
 					</button>
@@ -102,9 +102,9 @@ export default function AdminPage() {
 			)}
 
 			{loading ? (
-				<p className="text-(--color-text-muted) text-sm">Loading…</p>
+				<p className="text-sm text-(--color-text-muted)">Loading…</p>
 			) : surveys.length === 0 ? (
-				<p className="text-(--color-text-muted) text-sm">No surveys yet.</p>
+				<p className="text-sm text-(--color-text-muted)">No surveys yet.</p>
 			) : (
 				<div className="space-y-3">
 					{surveys.map((s) => (
@@ -121,7 +121,7 @@ export default function AdminPage() {
 										{s.title}
 									</Link>
 									<span
-										className={`shrink-0 rounded-full px-2 py-0.5 font-medium text-xs ${
+										className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${
 											s.status === "published"
 												? "bg-(--color-primary) text-(--color-primary-foreground)"
 												: "bg-(--color-background-muted) text-(--color-text-muted)"
@@ -130,27 +130,27 @@ export default function AdminPage() {
 										{s.status}
 									</span>
 								</div>
-								{s.description && <p className="mt-0.5 truncate text-(--color-text-muted) text-sm">{s.description}</p>}
-								<p className="mt-0.5 text-(--color-text-muted) text-xs">{s.step_count ?? 0} steps</p>
+								{s.description && <p className="mt-0.5 truncate text-sm text-(--color-text-muted)">{s.description}</p>}
+								<p className="mt-0.5 text-xs text-(--color-text-muted)">{s.step_count ?? 0} steps</p>
 							</div>
 							<div className="flex shrink-0 items-center gap-2">
 								<Link
 									href={`/admin/surveys/${s.id}/preview`}
-									className="rounded-md border border-(--color-border) px-3 py-1.5 text-(--color-text) text-sm hover:bg-(--color-background-muted)"
+									className="rounded-md border border-(--color-border) px-3 py-1.5 text-sm text-(--color-text) hover:bg-(--color-background-muted)"
 								>
 									Preview
 								</Link>
 								<button
 									type="button"
 									onClick={() => handlePublish(s.id)}
-									className="rounded-md border border-(--color-border) px-3 py-1.5 text-(--color-text) text-sm hover:bg-(--color-background-muted)"
+									className="rounded-md border border-(--color-border) px-3 py-1.5 text-sm text-(--color-text) hover:bg-(--color-background-muted)"
 								>
 									{s.status === "published" ? "Unpublish" : "Publish"}
 								</button>
 								<button
 									type="button"
 									onClick={() => handleDelete(s.id, s.title)}
-									className="rounded-md border border-(--color-danger) px-3 py-1.5 text-(--color-danger) text-sm hover:bg-(--color-background-muted)"
+									className="rounded-md border border-(--color-danger) px-3 py-1.5 text-sm text-(--color-danger) hover:bg-(--color-background-muted)"
 								>
 									Delete
 								</button>

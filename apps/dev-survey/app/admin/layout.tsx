@@ -5,13 +5,13 @@ import AppearanceToggle from "./AppearanceToggle"
 export default function AdminLayout({ children }: { readonly children: ReactNode }) {
 	return (
 		<div className="min-h-screen bg-(--color-background)">
-			<header className="border-(--color-border) border-b bg-(--color-surface)">
+			<header className="border-b border-(--color-border) bg-(--color-surface)">
 				<div className="mx-auto flex max-w-6xl items-center gap-6 px-6 py-3">
-					<Link href="/admin" className="font-semibold text-(--color-text) text-sm hover:text-(--color-primary)">
+					<Link href="/admin" className="text-sm font-semibold text-(--color-text) hover:text-(--color-primary)">
 						Survey Manager
 					</Link>
 					<span className="text-(--color-border)">|</span>
-					<Link href="/" className="text-(--color-text-muted) text-sm hover:text-(--color-text)">
+					<Link href="/" className="text-sm text-(--color-text-muted) hover:text-(--color-text)">
 						View Survey
 					</Link>
 					<div className="ml-auto">

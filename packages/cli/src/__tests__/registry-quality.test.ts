@@ -14,19 +14,14 @@ const REPO_ROOT = resolve(fileURLToPath(new URL(".", import.meta.url)), "../../.
 // VCS is intentionally omitted so biome can run against files outside the git repo.
 // Written as a properly tab-indented string so biome's own JSON formatter accepts it.
 const BIOME_CONFIG = `{
-\t"$schema": "https://biomejs.dev/schemas/2.4.16/schema.json",
+\t"$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
 \t"formatter": { "enabled": true, "indentStyle": "tab", "lineWidth": 120 },
 \t"javascript": { "formatter": { "semicolons": "asNeeded", "quoteStyle": "double", "trailingCommas": "all" } },
 \t"linter": {
 \t\t"enabled": true,
 \t\t"rules": {
-\t\t\t"recommended": true,
-\t\t\t"nursery": {
-\t\t\t\t"useSortedClasses": {
-\t\t\t\t\t"level": "warn",
-\t\t\t\t\t"options": { "attributes": ["className"], "functions": ["clsx", "cx", "cva", "tv"] }
-\t\t\t\t}
-\t\t\t}
+\t\t\t"preset": "recommended",
+\t\t\t"nursery": { "useTailwindSortedClasses": "warn" }
 \t\t}
 \t}
 }

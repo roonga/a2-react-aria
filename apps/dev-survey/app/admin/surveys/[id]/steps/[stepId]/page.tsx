@@ -469,7 +469,7 @@ function QuestionForm({
 					{errors.name && <p className={errCls}>{errors.name}</p>}
 				</div>
 				{q.type === "RadioGroup" && (
-					<label htmlFor={`${p}-required`} className="flex items-center gap-2 text-(--color-text) text-sm">
+					<label htmlFor={`${p}-required`} className="flex items-center gap-2 text-sm text-(--color-text)">
 						<input
 							id={`${p}-required`}
 							type="checkbox"
@@ -493,7 +493,7 @@ function QuestionForm({
 					/>
 					{errors.options && <p className={errCls}>{errors.options}</p>}
 				</div>
-				<div className="space-y-3 border-(--color-border) border-t pt-3">
+				<div className="space-y-3 border-t border-(--color-border) pt-3">
 					<div>
 						<label htmlFor={`${p}-description`} className={labelCls}>
 							Description (shown below the question label)
@@ -557,7 +557,7 @@ function QuestionForm({
 					/>
 					{errors.name && <p className={errCls}>{errors.name}</p>}
 				</div>
-				<label htmlFor={`${p}-required`} className="flex items-center gap-2 text-(--color-text) text-sm">
+				<label htmlFor={`${p}-required`} className="flex items-center gap-2 text-sm text-(--color-text)">
 					<input
 						id={`${p}-required`}
 						type="checkbox"
@@ -589,7 +589,7 @@ function QuestionForm({
 					/>
 					{errors.items && <p className={errCls}>{errors.items}</p>}
 				</div>
-				<div className="space-y-3 border-(--color-border) border-t pt-3">
+				<div className="space-y-3 border-t border-(--color-border) pt-3">
 					<div>
 						<label htmlFor={`${p}-description`} className={labelCls}>
 							Description (shown below the question label)
@@ -669,7 +669,7 @@ function QuestionForm({
 						<option value="url">URL</option>
 					</select>
 				</div>
-				<label htmlFor={`${p}-required`} className="flex items-center gap-2 text-(--color-text) text-sm">
+				<label htmlFor={`${p}-required`} className="flex items-center gap-2 text-sm text-(--color-text)">
 					<input
 						id={`${p}-required`}
 						type="checkbox"
@@ -678,7 +678,7 @@ function QuestionForm({
 					/>
 					Required
 				</label>
-				<div className="space-y-3 border-(--color-border) border-t pt-3">
+				<div className="space-y-3 border-t border-(--color-border) pt-3">
 					<div>
 						<label htmlFor={`${p}-description`} className={labelCls}>
 							Description (shown below the question label)
@@ -748,7 +748,7 @@ function ConditionRow({
 					<button
 						type="button"
 						onClick={onToggleGroupOp}
-						className="rounded border border-(--color-border) bg-(--color-surface) px-2 py-0.5 font-semibold text-(--color-primary) text-xs uppercase hover:bg-(--color-background-muted)"
+						className="rounded border border-(--color-border) bg-(--color-surface) px-2 py-0.5 text-xs font-semibold text-(--color-primary) uppercase hover:bg-(--color-background-muted)"
 					>
 						{groupOp}
 					</button>
@@ -767,7 +767,7 @@ function ConditionRow({
 						</option>
 					))}
 				</select>
-				<span className="shrink-0 whitespace-nowrap text-(--color-text-muted) text-xs">is one of</span>
+				<span className="shrink-0 text-xs whitespace-nowrap text-(--color-text-muted)">is one of</span>
 				<button
 					type="button"
 					onClick={onRemove}
@@ -782,7 +782,7 @@ function ConditionRow({
 					{cond.values.map((v) => (
 						<span
 							key={v}
-							className="flex items-center gap-1 rounded-full bg-(--color-background-muted) px-2 py-0.5 text-(--color-text) text-xs"
+							className="flex items-center gap-1 rounded-full bg-(--color-background-muted) px-2 py-0.5 text-xs text-(--color-text)"
 						>
 							{v}
 							<button
@@ -833,7 +833,7 @@ function ConditionRow({
 								onAddValue(newValue)
 								setNewValue("")
 							}}
-							className="rounded-md border border-(--color-border) px-3 py-1.5 text-(--color-text) text-sm hover:bg-(--color-background-muted)"
+							className="rounded-md border border-(--color-border) px-3 py-1.5 text-sm text-(--color-text) hover:bg-(--color-background-muted)"
 						>
 							Add
 						</button>
@@ -910,40 +910,40 @@ function FlowRuleEditor({
 	return (
 		<div className="rounded-lg border border-(--color-border) bg-(--color-surface) p-4">
 			<div className="mb-3 flex items-center justify-between">
-				<h3 className="font-semibold text-(--color-text) text-sm">Conditional Skip</h3>
+				<h3 className="text-sm font-semibold text-(--color-text)">Conditional Skip</h3>
 				<div className="flex gap-3">
 					{skipIf && (
 						<button
 							type="button"
 							onClick={() => onChange(null)}
-							className="text-(--color-danger) text-xs hover:underline"
+							className="text-xs text-(--color-danger) hover:underline"
 						>
 							Remove all
 						</button>
 					)}
-					<button type="button" onClick={addGroup} className="text-(--color-primary) text-xs hover:underline">
+					<button type="button" onClick={addGroup} className="text-xs text-(--color-primary) hover:underline">
 						+ Add {skipIf ? "group" : "rule"}
 					</button>
 				</div>
 			</div>
 
 			{!skipIf ? (
-				<p className="text-(--color-text-muted) text-sm">No rule — this step always shows.</p>
+				<p className="text-sm text-(--color-text-muted)">No rule — this step always shows.</p>
 			) : (
 				<>
-					<p className="mb-3 text-(--color-text-muted) text-xs">Skip this step when…</p>
+					<p className="mb-3 text-xs text-(--color-text-muted)">Skip this step when…</p>
 					<div className="space-y-1">
 						{skipIf.groups.map((group, gIdx) => (
 							<div key={group._id}>
 								<div className="space-y-2 rounded-md border border-(--color-border) bg-(--color-background-muted) p-3">
 									<div className="flex items-center justify-between">
 										{skipIf.groups.length > 1 && (
-											<span className="font-medium text-(--color-text-muted) text-xs">Group {gIdx + 1}</span>
+											<span className="text-xs font-medium text-(--color-text-muted)">Group {gIdx + 1}</span>
 										)}
 										<button
 											type="button"
 											onClick={() => removeGroup(gIdx)}
-											className="ml-auto text-(--color-danger) text-xs hover:underline"
+											className="ml-auto text-xs text-(--color-danger) hover:underline"
 										>
 											Remove
 										</button>
@@ -966,7 +966,7 @@ function FlowRuleEditor({
 									<button
 										type="button"
 										onClick={() => addCondition(gIdx)}
-										className="text-(--color-primary) text-xs hover:underline"
+										className="text-xs text-(--color-primary) hover:underline"
 									>
 										+ Add condition
 									</button>
@@ -976,7 +976,7 @@ function FlowRuleEditor({
 										<button
 											type="button"
 											onClick={() => onChange({ ...skipIf, groups_op: skipIf.groups_op === "and" ? "or" : "and" })}
-											className="rounded-full border border-(--color-border) bg-(--color-surface) px-3 py-0.5 font-semibold text-(--color-primary) text-xs uppercase hover:bg-(--color-background-muted)"
+											className="rounded-full border border-(--color-border) bg-(--color-surface) px-3 py-0.5 text-xs font-semibold text-(--color-primary) uppercase hover:bg-(--color-background-muted)"
 										>
 											{skipIf.groups_op}
 										</button>
@@ -986,7 +986,7 @@ function FlowRuleEditor({
 						))}
 					</div>
 					{skipIf.groups.length > 1 && (
-						<p className="mt-2 text-(--color-text-muted) text-xs">
+						<p className="mt-2 text-xs text-(--color-text-muted)">
 							Groups are combined with <strong>{skipIf.groups_op.toUpperCase()}</strong>. Click the badge between groups
 							to toggle.
 						</p>
@@ -1164,13 +1164,13 @@ export default function StepEditorPage() {
 
 	const themeVars = Object.fromEntries(Object.entries(surveyTheme).filter(([k]) => k.startsWith("--"))) as CSSProperties
 
-	if (loading) return <p className="text-(--color-text-muted) text-sm">Loading…</p>
-	if (!step) return <p className="text-(--color-danger) text-sm">Step not found.</p>
+	if (loading) return <p className="text-sm text-(--color-text-muted)">Loading…</p>
+	if (!step) return <p className="text-sm text-(--color-danger)">Step not found.</p>
 
 	return (
 		<div>
 			{/* Breadcrumb */}
-			<div className="mb-4 flex items-center gap-2 text-(--color-text-muted) text-sm">
+			<div className="mb-4 flex items-center gap-2 text-sm text-(--color-text-muted)">
 				<Link href="/admin" className="hover:text-(--color-text)">
 					Surveys
 				</Link>
@@ -1185,7 +1185,7 @@ export default function StepEditorPage() {
 			{/* Step meta */}
 			<div className="mb-4 grid grid-cols-2 gap-4">
 				<div>
-					<label htmlFor="step-title" className="mb-1 block font-medium text-(--color-text-muted) text-xs">
+					<label htmlFor="step-title" className="mb-1 block text-xs font-medium text-(--color-text-muted)">
 						Page title
 					</label>
 					<input
@@ -1193,11 +1193,11 @@ export default function StepEditorPage() {
 						type="text"
 						value={title}
 						onChange={(e) => setTitle(e.target.value)}
-						className="w-full rounded-md border border-(--color-border) bg-(--color-background) px-3 py-2 text-(--color-text) text-sm focus:outline-none focus:ring-(--color-primary) focus:ring-2"
+						className="w-full rounded-md border border-(--color-border) bg-(--color-background) px-3 py-2 text-sm text-(--color-text) focus:ring-2 focus:ring-(--color-primary) focus:outline-none"
 					/>
 				</div>
 				<div>
-					<label htmlFor="step-slug" className="mb-1 block font-medium text-(--color-text-muted) text-xs">
+					<label htmlFor="step-slug" className="mb-1 block text-xs font-medium text-(--color-text-muted)">
 						Slug (URL id)
 					</label>
 					<input
@@ -1205,12 +1205,12 @@ export default function StepEditorPage() {
 						type="text"
 						value={slug}
 						onChange={(e) => setSlug(e.target.value)}
-						className="w-full rounded-md border border-(--color-border) bg-(--color-background) px-3 py-2 text-(--color-text) text-sm focus:outline-none focus:ring-(--color-primary) focus:ring-2"
+						className="w-full rounded-md border border-(--color-border) bg-(--color-background) px-3 py-2 text-sm text-(--color-text) focus:ring-2 focus:ring-(--color-primary) focus:outline-none"
 					/>
 				</div>
 			</div>
 			<div className="mb-6">
-				<label htmlFor="step-description" className="mb-1 block font-medium text-(--color-text-muted) text-xs">
+				<label htmlFor="step-description" className="mb-1 block text-xs font-medium text-(--color-text-muted)">
 					Page description (optional)
 				</label>
 				<textarea
@@ -1219,12 +1219,12 @@ export default function StepEditorPage() {
 					value={description}
 					onChange={(e) => setDescription(e.target.value)}
 					placeholder="Short intro shown below the title…"
-					className="w-full rounded-md border border-(--color-border) bg-(--color-background) px-3 py-2 text-(--color-text) text-sm focus:outline-none focus:ring-(--color-primary) focus:ring-2"
+					className="w-full rounded-md border border-(--color-border) bg-(--color-background) px-3 py-2 text-sm text-(--color-text) focus:ring-2 focus:ring-(--color-primary) focus:outline-none"
 				/>
 			</div>
 
 			{error && (
-				<div className="mb-4 rounded-md border border-(--color-danger) bg-(--color-background-muted) p-3 text-(--color-danger) text-sm">
+				<div className="mb-4 rounded-md border border-(--color-danger) bg-(--color-background-muted) p-3 text-sm text-(--color-danger)">
 					{error}
 				</div>
 			)}
@@ -1238,7 +1238,7 @@ export default function StepEditorPage() {
 						{/* Question list */}
 						<div className="space-y-2">
 							<div className="flex items-center justify-between">
-								<h2 className="font-semibold text-(--color-text) text-sm">Questions</h2>
+								<h2 className="text-sm font-semibold text-(--color-text)">Questions</h2>
 								{/* Floating picker anchor */}
 								<div className="relative" ref={pickerRef}>
 									<button
@@ -1254,7 +1254,7 @@ export default function StepEditorPage() {
 									</button>
 									{showPicker && (
 										<div className="absolute top-full right-0 z-50 mt-1 w-64 rounded-lg border border-(--color-border) bg-(--color-surface) p-2 shadow-lg">
-											<p className="mb-1.5 px-1 font-medium text-(--color-text-muted) text-xs">
+											<p className="mb-1.5 px-1 text-xs font-medium text-(--color-text-muted)">
 												What kind of question?
 											</p>
 											<div className="flex flex-col gap-1">
@@ -1268,8 +1268,8 @@ export default function StepEditorPage() {
 														}}
 														className="flex flex-col items-start rounded-md px-2.5 py-2 text-left transition-colors hover:bg-(--color-background-muted)"
 													>
-														<span className="font-medium text-(--color-text) text-sm">{intent.label}</span>
-														<span className="text-(--color-text-muted) text-xs leading-snug">{intent.description}</span>
+														<span className="text-sm font-medium text-(--color-text)">{intent.label}</span>
+														<span className="text-xs leading-snug text-(--color-text-muted)">{intent.description}</span>
 													</button>
 												))}
 											</div>
@@ -1279,7 +1279,7 @@ export default function StepEditorPage() {
 							</div>
 
 							{questions.length === 0 ? (
-								<p className="rounded-lg border border-(--color-border) border-dashed p-3 text-center text-(--color-text-muted) text-xs">
+								<p className="rounded-lg border border-dashed border-(--color-border) p-3 text-center text-xs text-(--color-text-muted)">
 									No questions yet.
 								</p>
 							) : (
@@ -1311,7 +1311,7 @@ export default function StepEditorPage() {
 													{(q.label ?? q.content) && (
 														<>
 															{" "}
-															<span className="font-medium text-(--color-text) text-xs">{q.label ?? q.content}</span>
+															<span className="text-xs font-medium text-(--color-text)">{q.label ?? q.content}</span>
 														</>
 													)}
 												</button>
@@ -1363,7 +1363,7 @@ export default function StepEditorPage() {
 						<div>
 							{selectedIdx !== null && questions[selectedIdx] ? (
 								<div className="rounded-lg border border-(--color-border) bg-(--color-surface) p-4">
-									<h3 className="mb-4 font-semibold text-(--color-text) text-sm">
+									<h3 className="mb-4 text-sm font-semibold text-(--color-text)">
 										{TYPE_LABELS[questions[selectedIdx].type]}
 									</h3>
 									<QuestionForm
@@ -1375,7 +1375,7 @@ export default function StepEditorPage() {
 									/>
 								</div>
 							) : (
-								<div className="flex h-full items-center justify-center rounded-lg border border-(--color-border) border-dashed p-8 text-(--color-text-muted) text-sm">
+								<div className="flex h-full items-center justify-center rounded-lg border border-dashed border-(--color-border) p-8 text-sm text-(--color-text-muted)">
 									Select a question to edit it.
 								</div>
 							)}
@@ -1390,12 +1390,12 @@ export default function StepEditorPage() {
 						<button
 							type="button"
 							onClick={() => setShowJson((v) => !v)}
-							className="text-(--color-primary) text-sm hover:underline"
+							className="text-sm text-(--color-primary) hover:underline"
 						>
 							{showJson ? "Hide" : "Show"} A2UI JSON
 						</button>
 						{showJson && (
-							<pre className="mt-2 overflow-auto rounded-lg border border-(--color-border) bg-(--color-background-muted) p-4 text-(--color-text) text-xs">
+							<pre className="mt-2 overflow-auto rounded-lg border border-(--color-border) bg-(--color-background-muted) p-4 text-xs text-(--color-text)">
 								{JSON.stringify(builtNodes, null, 2)}
 							</pre>
 						)}
@@ -1405,12 +1405,12 @@ export default function StepEditorPage() {
 				{/* Right: live preview */}
 				<div className="sticky top-4 self-start">
 					<div className="overflow-hidden rounded-lg border border-(--color-border)">
-						<div className="flex items-center justify-between border-(--color-border) border-b px-3 py-2">
-							<span className="font-medium text-(--color-text-muted) text-xs">Preview</span>
+						<div className="flex items-center justify-between border-b border-(--color-border) px-3 py-2">
+							<span className="text-xs font-medium text-(--color-text-muted)">Preview</span>
 							<button
 								type="button"
 								onClick={() => setPreviewValues({})}
-								className="text-(--color-text-muted) text-xs hover:text-(--color-text)"
+								className="text-xs text-(--color-text-muted) hover:text-(--color-text)"
 							>
 								Reset
 							</button>
@@ -1424,7 +1424,7 @@ export default function StepEditorPage() {
 									<A2UIBlock nodes={builtNodes} onAction={() => setPreviewValues({})} />
 								</FormStateContext.Provider>
 							) : (
-								<p className="py-8 text-center text-(--color-text-muted) text-xs">Add questions to see a preview.</p>
+								<p className="py-8 text-center text-xs text-(--color-text-muted)">Add questions to see a preview.</p>
 							)}
 						</div>
 					</div>
@@ -1437,13 +1437,13 @@ export default function StepEditorPage() {
 					type="button"
 					onClick={handleSave}
 					disabled={saving}
-					className="rounded-md bg-(--color-primary) px-6 py-2 font-medium text-(--color-primary-foreground) text-sm hover:bg-(--color-primary-hover) disabled:opacity-50"
+					className="rounded-md bg-(--color-primary) px-6 py-2 text-sm font-medium text-(--color-primary-foreground) hover:bg-(--color-primary-hover) disabled:opacity-50"
 				>
 					{saving ? "Saving…" : "Save Step"}
 				</button>
 				<Link
 					href={`/admin/surveys/${surveyId}`}
-					className="rounded-md border border-(--color-border) px-6 py-2 text-(--color-text) text-sm hover:bg-(--color-background-muted)"
+					className="rounded-md border border-(--color-border) px-6 py-2 text-sm text-(--color-text) hover:bg-(--color-background-muted)"
 				>
 					Cancel
 				</Link>
